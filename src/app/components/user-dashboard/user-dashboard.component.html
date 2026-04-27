@@ -1,0 +1,97 @@
+<div class="user-page">
+  <div class="page-header">
+    <div>
+      <h1>🗳 Polls Dashboard</h1>
+      <p>Welcome back, <strong>{{ auth.currentUser?.username }}</strong>! Cast your votes below.</p>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-icon">📋</div>
+      <div class="stat-value">{{ polls.length }}</div>
+      <div class="stat-label">Total Polls</div>
+    </div>
+    <div class="stat-card highlight">
+      <div class="stat-icon">⏳</div>
+      <div class="stat-value">{{ pendingCount }}</div>
+      <div class="stat-label">Awaiting Vote</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">✅</div>
+      <div class="stat-value">{{ votedCount }}</div>
+      <div class="stat-label">Voted</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🟢</div>
+      <div class="stat-value">{{ activeCount }}</div>
+      <div class="stat-label">Active Polls</div>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <button (click)="filter='all'" [class.active]="filter==='all'" class="filter-btn">All</button>
+    <button (click)="filter='active'" [class.active]="filter==='active'" class="filter-btn">🟢 Active</button>
+    <button (click)="filter='unvoted'" [class.active]="filter==='unvoted'" class="filter-btn">⏳ Not Voted</button>
+    <button (click)="filter='voted'" [class.active]="filter==='voted'" class="filter-btn">✅ Voted</button>
+  </div>
+
+  <div *ngIf="filteredPolls.length === 0" class="empty-state">
+    <div class="empty-icon">📭</div>
+    <p>No polls match this filter.</p>
+  </div>
+
+  <div class="poll-grid">
+    <div class="poll-card" *ngFor="let poll of filteredPolls" [class.voted-card]="hasVoted(poll)" [class.closed-card]="!poll.isActive">
+      <div class="poll-card-top">
+        <div class="poll-badges">
+          <span class="badge" [class.badge-active]="poll.isActive" [class.badge-closed]="!poll.isActive">
+            {{ poll.isActive ? '🟢 Active' : '🔴 Closed' }}
+          </span>
+          <span class="badge badge-voted" *ngIf="hasVoted(poll)">✅ Voted</span>
+        </div>
+        <h3>{{ poll.title }}</h3>
+        <p class="poll-desc">{{ poll.description }}</p>
+      </div>
+
+      <!-- Results if voted or closed -->
+      <div class="results-preview" *ngIf="hasVoted(poll) || !poll.isActive">
+        <div class="result-bar" *ngFor="let opt of poll.options">
+          <div class="result-label">{{ opt.text }}</div>
+          <div class="bar-track">
+            <div class="bar-fill"
+              [style.width.%]="getPercent(opt.votes, poll.totalVotes)"
+              [class.winning-bar]="opt.text === getWinningOption(poll).text && poll.totalVotes > 0">
+            </div>
+          </div>
+          <div class="result-pct">{{ getPercent(opt.votes, poll.totalVotes) }}%</div>
+        </div>
+        <div class="total-votes-note">{{ poll.totalVotes }} total votes</div>
+      </div>
+
+      <!-- Options preview before voting -->
+      <div class="options-preview" *ngIf="!hasVoted(poll) && poll.isActive">
+        <div class="opt-chip" *ngFor="let opt of poll.options">{{ opt.text }}</div>
+      </div>
+
+      <div class="poll-card-footer">
+        <span class="meta-info">📅 {{ poll.createdAt | date:'mediumDate' }}</span>
+        <button
+          *ngIf="poll.isActive && !hasVoted(poll)"
+          (click)="goVote(poll.id)"
+          class="btn-vote"
+        >
+          Vote Now →
+        </button>
+        <button
+          *ngIf="hasVoted(poll)"
+          (click)="goVote(poll.id)"
+          class="btn-results"
+        >
+          View Results
+        </button>
+        <span *ngIf="!poll.isActive && !hasVoted(poll)" class="closed-note">Poll Closed</span>
+      </div>
+    </div>
+  </div>
+</div>

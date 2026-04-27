@@ -1,0 +1,71 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  height: 64px;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    .brand-icon { font-size: 1.5rem; }
+    .brand-text {
+      font-family: 'Georgia', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #e2b96f;
+      letter-spacing: 1px;
+    }
+  }
+
+  .nav-links {
+    .nav-link {
+      color: #a0b4d0;
+      text-decoration: none;
+      font-size: 0.95rem;
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+      transition: all 0.2s;
+      &:hover { background: rgba(255,255,255,0.1); color: #fff; }
+    }
+  }
+
+  .nav-user {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+
+    .user-badge {
+      background: #2d4a7a;
+      color: #8ab4e8;
+      padding: 0.2rem 0.7rem;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      &.admin-badge { background: #4a2d1a; color: #e2b96f; }
+    }
+
+    .username {
+      color: #c8d8e8;
+      font-size: 0.9rem;
+    }
+
+    .btn-logout {
+      background: transparent;
+      border: 1px solid #c0392b;
+      color: #e74c3c;
+      padding: 0.3rem 0.8rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+      &:hover { background: #c0392b; color: #fff; }
+    }
+  }
+}

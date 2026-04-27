@@ -1,0 +1,128 @@
+.create-page {
+  min-height: 100vh;
+  background: #0d1117;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.create-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 620px;
+
+  .card-header {
+    margin-bottom: 2rem;
+    .back-link { color: #6a7f96; text-decoration: none; font-size: 0.9rem; &:hover { color: #e2b96f; } }
+    h1 { color: #e2b96f; font-size: 1.6rem; font-family: 'Georgia', serif; margin: 0.5rem 0 0.2rem; }
+    p { color: #6a7f96; font-size: 0.88rem; margin: 0; }
+  }
+}
+
+.success-banner {
+  background: rgba(39,174,96,0.12); border: 1px solid rgba(39,174,96,0.3);
+  color: #2ecc71; border-radius: 10px; padding: 0.8rem 1rem; margin-bottom: 1.2rem; font-size: 0.9rem;
+}
+.error-banner {
+  background: rgba(231,76,60,0.12); border: 1px solid rgba(231,76,60,0.3);
+  color: #e74c3c; border-radius: 10px; padding: 0.8rem 1rem; margin-bottom: 1.2rem; font-size: 0.9rem;
+}
+
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.form-group {
+  label {
+    display: block; color: #a0b4c8; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.5rem;
+    .required { color: #e74c3c; }
+    .hint { color: #5a6f85; font-size: 0.8rem; font-weight: 400; margin-left: 0.3rem; }
+  }
+  .form-control {
+    width: 100%; padding: 0.7rem 1rem;
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px; color: #e0ecf8; font-size: 0.92rem;
+    box-sizing: border-box; resize: vertical;
+    transition: all 0.2s;
+    &:focus { outline: none; border-color: #e2b96f; background: rgba(255,255,255,0.1); }
+    &::placeholder { color: #3a4f65; }
+  }
+}
+
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 0.8rem;
+
+  .option-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    .option-num {
+      width: 24px; height: 24px; background: rgba(226,185,111,0.15);
+      color: #e2b96f; border-radius: 50%; display: flex; align-items: center;
+      justify-content: center; font-size: 0.75rem; font-weight: 700; flex-shrink: 0;
+    }
+    .form-control { flex: 1; }
+    .btn-remove {
+      background: rgba(231,76,60,0.15); color: #e74c3c;
+      border: 1px solid rgba(231,76,60,0.3); width: 32px; height: 32px;
+      border-radius: 8px; cursor: pointer; font-size: 0.8rem;
+      flex-shrink: 0; transition: all 0.2s;
+      &:hover { background: rgba(231,76,60,0.3); }
+    }
+  }
+}
+
+.btn-add-option {
+  background: transparent; color: #6ab0f5;
+  border: 1px dashed rgba(106,176,245,0.4);
+  padding: 0.5rem 1rem; border-radius: 8px;
+  cursor: pointer; font-size: 0.85rem;
+  transition: all 0.2s;
+  &:hover { background: rgba(106,176,245,0.1); border-color: #6ab0f5; }
+}
+
+.toggle-group {
+  .toggle-row { display: flex; align-items: center; gap: 1rem; margin-top: 0.5rem; }
+  .toggle-switch {
+    width: 48px; height: 26px; background: rgba(231,76,60,0.4);
+    border-radius: 13px; position: relative; cursor: pointer;
+    transition: background 0.3s;
+    &.on { background: rgba(39,174,96,0.6); }
+    .toggle-knob {
+      width: 20px; height: 20px; background: #fff; border-radius: 50%;
+      position: absolute; top: 3px; left: 3px; transition: left 0.3s;
+    }
+    &.on .toggle-knob { left: 25px; }
+  }
+  .toggle-label { color: #6a7f96; font-size: 0.9rem; &.active-label { color: #2ecc71; } }
+}
+
+.form-footer {
+  display: flex; gap: 1rem; margin-top: 2rem; justify-content: flex-end;
+  .btn-cancel {
+    padding: 0.7rem 1.4rem; background: transparent;
+    border: 1px solid rgba(255,255,255,0.15); color: #8a9bb0;
+    border-radius: 10px; text-decoration: none; font-size: 0.9rem;
+    transition: all 0.2s;
+    &:hover { background: rgba(255,255,255,0.08); }
+  }
+  .btn-submit {
+    padding: 0.7rem 1.8rem;
+    background: linear-gradient(135deg, #e2b96f, #c9934a);
+    color: #1a1200; border: none; border-radius: 10px;
+    font-size: 0.9rem; font-weight: 700; cursor: pointer;
+    transition: all 0.2s;
+    &:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(226,185,111,0.3); }
+    &:disabled { opacity: 0.6; cursor: not-allowed; }
+  }
+}

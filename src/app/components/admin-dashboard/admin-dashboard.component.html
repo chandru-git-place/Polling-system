@@ -1,0 +1,96 @@
+<div class="admin-page">
+  <div class="page-header">
+    <div class="header-left">
+      <h1>🛠 Admin Dashboard</h1>
+      <p>Manage all polls — create, edit, delete, and monitor results</p>
+    </div>
+    <a routerLink="/admin/poll/create" class="btn-create">+ Create New Poll</a>
+  </div>
+
+  <div class="success-toast" *ngIf="successMsg">✅ {{ successMsg }}</div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-icon">📋</div>
+      <div class="stat-value">{{ polls.length }}</div>
+      <div class="stat-label">Total Polls</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">✅</div>
+      <div class="stat-value">{{ activePolls }}</div>
+      <div class="stat-label">Active Polls</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🗳</div>
+      <div class="stat-value">{{ totalVotes }}</div>
+      <div class="stat-label">Total Votes Cast</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🔒</div>
+      <div class="stat-value">{{ polls.length - activePolls }}</div>
+      <div class="stat-label">Closed Polls</div>
+    </div>
+  </div>
+
+  <div class="polls-section">
+    <div class="section-title">All Polls</div>
+
+    <div *ngIf="polls.length === 0" class="empty-state">
+      <div class="empty-icon">📭</div>
+      <p>No polls yet. Create your first poll!</p>
+      <a routerLink="/admin/poll/create" class="btn-create">+ Create Poll</a>
+    </div>
+
+    <div class="poll-cards">
+      <div class="poll-card" *ngFor="let poll of polls">
+        <div class="poll-card-header">
+          <div class="poll-title-row">
+            <h3>{{ poll.title }}</h3>
+            <span class="status-badge" [class.active]="poll.isActive" [class.closed]="!poll.isActive">
+              {{ poll.isActive ? '🟢 Active' : '🔴 Closed' }}
+            </span>
+          </div>
+          <p class="poll-desc">{{ poll.description }}</p>
+        </div>
+
+        <div class="poll-options-preview">
+          <div class="option-bar" *ngFor="let opt of poll.options">
+            <div class="opt-label">{{ opt.text }}</div>
+            <div class="bar-track">
+              <div class="bar-fill"
+                [style.width.%]="poll.totalVotes > 0 ? (opt.votes / poll.totalVotes * 100) : 0">
+              </div>
+            </div>
+            <div class="opt-count">{{ opt.votes }} votes</div>
+          </div>
+        </div>
+
+        <div class="poll-meta">
+          <span>📅 {{ poll.createdAt | date:'mediumDate' }}</span>
+          <span>🗳 {{ poll.totalVotes }} total votes</span>
+          <span>📝 {{ poll.options.length }} options</span>
+        </div>
+
+        <div class="poll-actions">
+          <button (click)="editPoll(poll.id)" class="btn-action btn-edit">✏ Edit</button>
+          <button (click)="toggleActive(poll)" class="btn-action btn-toggle">
+            {{ poll.isActive ? '🔒 Close' : '🔓 Reopen' }}
+          </button>
+          <button (click)="confirmDelete(poll.id)" class="btn-action btn-delete">🗑 Delete</button>
+        </div>
+
+        <!-- Delete Confirm Overlay -->
+        <div class="confirm-overlay" *ngIf="deleteConfirmId === poll.id">
+          <div class="confirm-box">
+            <p>⚠ Delete "<strong>{{ poll.title }}</strong>"?</p>
+            <p class="confirm-sub">This action cannot be undone.</p>
+            <div class="confirm-btns">
+              <button (click)="deletePoll(poll.id)" class="btn-confirm-del">Yes, Delete</button>
+              <button (click)="cancelDelete()" class="btn-confirm-cancel">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

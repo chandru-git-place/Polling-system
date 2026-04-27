@@ -1,0 +1,116 @@
+<div class="login-page">
+  <div class="login-card">
+
+    <div class="login-header">
+      <div class="logo">📊</div>
+      <h1>PollMaster</h1>
+      <p>{{ mode === 'login' ? 'Sign in to your account' : 'Create a new account to start voting' }}</p>
+    </div>
+
+    <!-- Mode Tabs -->
+    <div class="mode-tabs">
+      <button (click)="switchMode('login')" [class.tab-active]="mode === 'login'" class="tab-btn">Sign In</button>
+      <button (click)="switchMode('register')" [class.tab-active]="mode === 'register'" class="tab-btn">Register</button>
+    </div>
+
+    <!-- ── SIGN IN FORM ── -->
+    <div *ngIf="mode === 'login'" class="form-body">
+
+      <div class="demo-accounts">
+        <p class="demo-label">Quick Demo Login:</p>
+        <div class="demo-btns">
+          <button (click)="fillDemo('admin')" class="demo-btn admin-demo">👑 Admin</button>
+          <button (click)="fillDemo('user')" class="demo-btn user-demo">👤 User</button>
+        </div>
+      </div>
+
+      <div class="divider"><span>or enter credentials</span></div>
+
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" [(ngModel)]="username" placeholder="Enter username"
+          (keyup.enter)="login()" class="form-control" autocomplete="username" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" [(ngModel)]="password" placeholder="Enter password"
+          (keyup.enter)="login()" class="form-control" autocomplete="current-password" />
+      </div>
+
+      <div class="error-msg" *ngIf="errorMsg">⚠ {{ errorMsg }}</div>
+
+      <button (click)="login()" class="btn-primary" [disabled]="loading">
+        <span *ngIf="!loading">Sign In →</span>
+        <span *ngIf="loading" class="spinner-text">Signing in...</span>
+      </button>
+
+      <p class="switch-hint">
+        Don't have an account?
+        <button (click)="switchMode('register')" class="link-btn">Register here</button>
+      </p>
+    </div>
+
+    <!-- ── REGISTER FORM ── -->
+    <div *ngIf="mode === 'register'" class="form-body">
+
+      <div class="register-note">
+        🗳 New accounts are created as <strong>voters</strong>. You can vote on any active poll immediately after registering.
+      </div>
+
+      <div class="form-group">
+        <label>Username <span class="req">*</span></label>
+        <input type="text" [(ngModel)]="regUsername" placeholder="Choose a username (min 3 chars)"
+          (keyup.enter)="register()" class="form-control" autocomplete="username" />
+      </div>
+
+      <div class="form-group">
+        <label>Email <span class="req">*</span></label>
+        <input type="email" [(ngModel)]="regEmail" placeholder="your@email.com"
+          (keyup.enter)="register()" class="form-control" autocomplete="email" />
+      </div>
+
+      <div class="form-group">
+        <label>Password <span class="req">*</span></label>
+        <input type="password" [(ngModel)]="regPassword" placeholder="Min 6 characters"
+          (keyup.enter)="register()" class="form-control" autocomplete="new-password" />
+        <div class="strength-bar" *ngIf="regPassword.length > 0">
+          <div class="strength-fill"
+            [style.width.%]="regPassword.length >= 10 ? 100 : regPassword.length >= 8 ? 66 : regPassword.length >= 6 ? 33 : 0"
+            [class.weak]="regPassword.length < 6"
+            [class.medium]="regPassword.length >= 6 && regPassword.length < 8"
+            [class.strong]="regPassword.length >= 8">
+          </div>
+          <span class="strength-label"
+            [class.weak]="regPassword.length < 6"
+            [class.medium]="regPassword.length >= 6 && regPassword.length < 8"
+            [class.strong]="regPassword.length >= 8">
+            {{ regPassword.length < 6 ? 'Too short' : regPassword.length < 8 ? 'Medium' : 'Strong' }}
+          </span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Confirm Password <span class="req">*</span></label>
+        <input type="password" [(ngModel)]="regConfirm" placeholder="Re-enter your password"
+          (keyup.enter)="register()" class="form-control" autocomplete="new-password"
+          [class.mismatch]="regConfirm.length > 0 && regConfirm !== regPassword"
+          [class.match]="regConfirm.length > 0 && regConfirm === regPassword" />
+        <span class="match-hint match" *ngIf="regConfirm.length > 0 && regConfirm === regPassword">✓ Passwords match</span>
+        <span class="match-hint mismatch" *ngIf="regConfirm.length > 0 && regConfirm !== regPassword">✗ Passwords do not match</span>
+      </div>
+
+      <div class="error-msg" *ngIf="errorMsg">⚠ {{ errorMsg }}</div>
+
+      <button (click)="register()" class="btn-primary btn-register" [disabled]="loading">
+        <span *ngIf="!loading">🚀 Create Account</span>
+        <span *ngIf="loading">Creating account...</span>
+      </button>
+
+      <p class="switch-hint">
+        Already have an account?
+        <button (click)="switchMode('login')" class="link-btn">Sign in</button>
+      </p>
+    </div>
+
+  </div>
+</div>

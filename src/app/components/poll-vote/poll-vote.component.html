@@ -1,0 +1,92 @@
+<div class="vote-page">
+  <div *ngIf="!poll" class="not-found">
+    <p>Poll not found.</p>
+    <button (click)="goBack()" class="btn-back">← Go Back</button>
+  </div>
+
+  <div *ngIf="poll" class="vote-container">
+    <div class="vote-card">
+      <button (click)="goBack()" class="back-btn">← Back to Dashboard</button>
+
+      <div class="poll-header">
+        <div class="poll-badges">
+          <span class="badge" [class.active]="poll.isActive" [class.closed]="!poll.isActive">
+            {{ poll.isActive ? '🟢 Active' : '🔴 Closed' }}
+          </span>
+          <span class="badge badge-voted" *ngIf="hasVoted">✅ You Voted</span>
+        </div>
+        <h1>{{ poll.title }}</h1>
+        <p class="poll-desc" *ngIf="poll.description">{{ poll.description }}</p>
+        <div class="poll-meta">
+          <span>📅 Created {{ poll.createdAt | date:'mediumDate' }}</span>
+          <span>🗳 {{ poll.totalVotes }} votes cast</span>
+          <span>👤 by {{ poll.createdBy }}</span>
+        </div>
+      </div>
+
+      <!-- VOTING STATE -->
+      <div class="voting-section" *ngIf="!hasVoted && poll.isActive">
+        <h2>Cast Your Vote</h2>
+        <div class="options-list">
+          <div class="option-item"
+            *ngFor="let opt of poll.options"
+            [class.selected]="selectedOption?.id === opt.id"
+            (click)="selectOption(opt)"
+          >
+            <div class="option-radio">
+              <div class="radio-inner" *ngIf="selectedOption?.id === opt.id"></div>
+            </div>
+            <span class="option-text">{{ opt.text }}</span>
+          </div>
+        </div>
+
+        <div class="vote-error" *ngIf="voteError">⚠ {{ voteError }}</div>
+
+        <button
+          (click)="submitVote()"
+          class="btn-submit-vote"
+          [disabled]="!selectedOption || loading"
+        >
+          <span *ngIf="!loading">🗳 Submit Vote</span>
+          <span *ngIf="loading">Submitting...</span>
+        </button>
+      </div>
+
+      <!-- RESULTS STATE (voted or closed) -->
+      <div class="results-section" *ngIf="hasVoted || !poll.isActive">
+        <div class="results-header">
+          <h2>📊 Results</h2>
+          <div class="vote-success" *ngIf="voteMsg">✅ {{ voteMsg }}</div>
+          <div class="closed-notice" *ngIf="!poll.isActive">This poll is now closed.</div>
+        </div>
+
+        <div class="result-bars">
+          <div class="result-item" *ngFor="let opt of poll.options" [class.winner]="isWinner(opt)">
+            <div class="result-top-row">
+              <span class="opt-name">
+                <span *ngIf="isWinner(opt)" class="crown">👑 </span>{{ opt.text }}
+              </span>
+              <span class="pct-label">{{ getPercent(opt.votes) }}%</span>
+            </div>
+            <div class="result-track">
+              <div class="result-fill"
+                [style.width.%]="getPercent(opt.votes)"
+                [class.winner-fill]="isWinner(opt)">
+              </div>
+            </div>
+            <div class="vote-count">{{ opt.votes }} {{ opt.votes === 1 ? 'vote' : 'votes' }}</div>
+          </div>
+        </div>
+
+        <div class="total-summary">
+          Total: <strong>{{ poll.totalVotes }} votes</strong> across {{ poll.options.length }} options
+        </div>
+      </div>
+
+      <!-- Closed but not voted -->
+      <div class="closed-no-vote" *ngIf="!poll.isActive && !hasVoted">
+        <p>⏰ This poll has closed. You didn't vote in time.</p>
+      </div>
+    </div>
+  </div>
+</div>

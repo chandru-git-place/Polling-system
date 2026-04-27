@@ -1,0 +1,21 @@
+<nav class="navbar" *ngIf="auth.isLoggedIn">
+  <div class="nav-brand">
+    <span class="brand-icon">📊</span>
+    <span class="brand-text">PollMaster</span>
+  </div>
+  <div class="nav-links">
+    <a *ngIf="auth.isAdmin" routerLink="/admin-dashboard" class="nav-link">
+      🛠 Admin Panel
+    </a>
+    <a *ngIf="!auth.isAdmin" routerLink="/user-dashboard" class="nav-link">
+      🗳 My Polls
+    </a>
+  </div>
+  <div class="nav-user">
+    <div class="user-badge" [class.admin-badge]="auth.isAdmin">
+      {{ auth.isAdmin ? '👑 Admin' : '👤 User' }}
+    </div>
+    <span class="username">{{ auth.currentUser?.username }}</span>
+    <button (click)="logout()" class="btn-logout">Logout</button>
+  </div>
+</nav>

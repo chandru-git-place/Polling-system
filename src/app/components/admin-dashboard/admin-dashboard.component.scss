@@ -1,0 +1,203 @@
+.admin-page {
+  padding: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  font-family: 'Segoe UI', sans-serif;
+  background: #0d1117;
+  min-height: 100vh;
+  color: #c8d8e8;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  h1 { color: #e2b96f; font-size: 1.8rem; margin: 0 0 0.3rem; font-family: 'Georgia', serif; }
+  p { color: #6a7f96; font-size: 0.9rem; margin: 0; }
+}
+
+.btn-create {
+  background: linear-gradient(135deg, #e2b96f, #c9934a);
+  color: #1a1200;
+  padding: 0.7rem 1.4rem;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+  white-space: nowrap;
+  &:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(226,185,111,0.3); }
+}
+
+.success-toast {
+  background: rgba(39,174,96,0.15);
+  border: 1px solid rgba(39,174,96,0.4);
+  color: #2ecc71;
+  border-radius: 10px;
+  padding: 0.8rem 1.2rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  animation: slideIn 0.3s ease;
+}
+@keyframes slideIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+
+  .stat-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 1.2rem;
+    text-align: center;
+    transition: all 0.2s;
+    &:hover { background: rgba(255,255,255,0.07); transform: translateY(-2px); }
+    .stat-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+    .stat-value { font-size: 2rem; font-weight: 700; color: #e2b96f; line-height: 1; }
+    .stat-label { font-size: 0.8rem; color: #6a7f96; margin-top: 0.3rem; }
+  }
+}
+
+.section-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #8a9bb0;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 4rem;
+  .empty-icon { font-size: 3rem; }
+  p { color: #6a7f96; margin: 1rem 0; }
+}
+
+.poll-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.poll-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 1.5rem;
+  position: relative;
+  transition: all 0.2s;
+  &:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.12); }
+
+  .poll-card-header {
+    margin-bottom: 1rem;
+    .poll-title-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.4rem;
+      h3 { margin: 0; color: #e0ecf8; font-size: 1.1rem; }
+    }
+    .poll-desc { color: #6a7f96; font-size: 0.88rem; margin: 0; }
+  }
+
+  .status-badge {
+    font-size: 0.75rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    font-weight: 600;
+    white-space: nowrap;
+    &.active { background: rgba(39,174,96,0.15); color: #2ecc71; border: 1px solid rgba(39,174,96,0.3); }
+    &.closed { background: rgba(231,76,60,0.15); color: #e74c3c; border: 1px solid rgba(231,76,60,0.3); }
+  }
+
+  .poll-options-preview {
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+
+    .option-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      .opt-label { width: 140px; font-size: 0.82rem; color: #a0b4c8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .bar-track {
+        flex: 1;
+        height: 8px;
+        background: rgba(255,255,255,0.08);
+        border-radius: 4px;
+        overflow: hidden;
+        .bar-fill {
+          height: 100%;
+          background: linear-gradient(90deg, #3a7bd5, #6ab0f5);
+          border-radius: 4px;
+          transition: width 0.6s ease;
+          min-width: 2px;
+        }
+      }
+      .opt-count { width: 70px; font-size: 0.78rem; color: #6a7f96; text-align: right; }
+    }
+  }
+
+  .poll-meta {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+    font-size: 0.8rem;
+    color: #5a6f85;
+  }
+
+  .poll-actions {
+    display: flex;
+    gap: 0.6rem;
+    .btn-action {
+      padding: 0.4rem 0.9rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .btn-edit { background: rgba(52,152,219,0.15); color: #3498db; border: 1px solid rgba(52,152,219,0.3); &:hover { background: rgba(52,152,219,0.3); } }
+    .btn-toggle { background: rgba(230,126,34,0.15); color: #e67e22; border: 1px solid rgba(230,126,34,0.3); &:hover { background: rgba(230,126,34,0.3); } }
+    .btn-delete { background: rgba(231,76,60,0.15); color: #e74c3c; border: 1px solid rgba(231,76,60,0.3); &:hover { background: rgba(231,76,60,0.3); } }
+  }
+
+  .confirm-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+    z-index: 10;
+
+    .confirm-box {
+      text-align: center;
+      padding: 1.5rem;
+      p { color: #e0ecf8; margin: 0 0 0.3rem; }
+      .confirm-sub { color: #6a7f96; font-size: 0.85rem; }
+      .confirm-btns { display: flex; gap: 0.8rem; justify-content: center; margin-top: 1rem; }
+      .btn-confirm-del {
+        background: #c0392b; color: #fff; border: none;
+        padding: 0.5rem 1.2rem; border-radius: 8px; cursor: pointer; font-weight: 600;
+        &:hover { background: #e74c3c; }
+      }
+      .btn-confirm-cancel {
+        background: rgba(255,255,255,0.1); color: #c8d8e8; border: 1px solid rgba(255,255,255,0.2);
+        padding: 0.5rem 1.2rem; border-radius: 8px; cursor: pointer; font-weight: 600;
+        &:hover { background: rgba(255,255,255,0.2); }
+      }
+    }
+  }
+}

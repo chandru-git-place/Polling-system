@@ -1,0 +1,58 @@
+<div class="create-page">
+  <div class="create-card">
+    <div class="card-header">
+      <a routerLink="/admin-dashboard" class="back-link">← Back</a>
+      <h1>{{ isEditMode ? '✏ Edit Poll' : '➕ Create New Poll' }}</h1>
+      <p>{{ isEditMode ? 'Update the poll details below' : 'Fill in the details to create a new poll' }}</p>
+    </div>
+
+    <div class="success-banner" *ngIf="successMsg">✅ {{ successMsg }}</div>
+    <div class="error-banner" *ngIf="errorMsg">⚠ {{ errorMsg }}</div>
+
+    <div class="form-section">
+      <div class="form-group">
+        <label>Poll Title <span class="required">*</span></label>
+        <input type="text" [(ngModel)]="title" placeholder="e.g. What is your favourite programming language?" class="form-control" />
+      </div>
+
+      <div class="form-group">
+        <label>Description</label>
+        <textarea [(ngModel)]="description" placeholder="Optional context for voters..." class="form-control" rows="3"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Poll Options <span class="required">*</span> <span class="hint">(min 2, max 8)</span></label>
+        <div class="options-list">
+          <div class="option-row" *ngFor="let opt of options; let i = index; trackBy: trackByIndex">
+            <span class="option-num">{{ i + 1 }}</span>
+            <input type="text"
+              [(ngModel)]="options[i]"
+              [placeholder]="'Option ' + (i + 1)"
+              class="form-control"
+            />
+            <button *ngIf="options.length > 2" (click)="removeOption(i)" class="btn-remove">✕</button>
+          </div>
+        </div>
+        <button *ngIf="options.length < 8" (click)="addOption()" class="btn-add-option">+ Add Option</button>
+      </div>
+
+      <div class="form-group toggle-group" *ngIf="isEditMode">
+        <label>Poll Status</label>
+        <div class="toggle-row">
+          <div class="toggle-switch" [class.on]="isActive" (click)="isActive = !isActive">
+            <div class="toggle-knob"></div>
+          </div>
+          <span class="toggle-label" [class.active-label]="isActive">{{ isActive ? '🟢 Active' : '🔴 Closed' }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-footer">
+      <a routerLink="/admin-dashboard" class="btn-cancel">Cancel</a>
+      <button (click)="submit()" class="btn-submit" [disabled]="loading">
+        <span *ngIf="!loading">{{ isEditMode ? '💾 Save Changes' : '🚀 Create Poll' }}</span>
+        <span *ngIf="loading">{{ isEditMode ? 'Saving...' : 'Creating...' }}</span>
+      </button>
+    </div>
+  </div>
+</div>
